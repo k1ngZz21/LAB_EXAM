@@ -1,30 +1,62 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:myapp/main.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
+  testWidgets('dashboard displays bookstore summaries', (tester) async {
+    tester.view.physicalSize = const Size(1440, 1000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+    await tester.pumpWidget(const BookstoreApp());
+    await tester.pumpAndSettle();
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
+    expect(find.text('Welcome back, Admin!'), findsOneWidget);
+    expect(find.text('Total Books'), findsOneWidget);
+    expect(find.text('1,284'), findsOneWidget);
+    expect(find.text('Recent Transactions'), findsOneWidget);
+    expect(find.text('Best-Selling Books'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
 
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+  testWidgets('admin menu opens the profile page on mobile', (tester) async {
+    tester.view.physicalSize = const Size(390, 844);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    await tester.pumpWidget(const BookstoreApp());
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byTooltip('Admin options'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('My profile'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Admin Profile'), findsOneWidget);
+    expect(find.text('alex.morgan@bookstore.com'), findsNWidgets(2));
+    expect(find.text('Save changes'), findsOneWidget);
+
+    await tester.enterText(
+      find.byType(TextFormField).first,
+      'Alex Morgan Reed',
+    );
+    await tester.ensureVisible(find.text('Save changes'));
+    await tester.tap(find.text('Save changes'));
+    await tester.pumpAndSettle();
+    expect(
+      find.text('Profile changes saved for this session.'),
+      findsOneWidget,
+    );
+    expect(find.text('AR'), findsNWidgets(2));
+
+    await tester.tap(find.byTooltip('Open navigation'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Book Inventory'));
+    await tester.pumpAndSettle();
+    expect(find.text('Book Inventory'), findsNWidgets(2));
+    expect(tester.takeException(), isNull);
   });
 }
