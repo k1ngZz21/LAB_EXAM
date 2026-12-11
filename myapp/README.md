@@ -1,18 +1,17 @@
-# Bookstore Admin Dashboard
+# myapp
 
-A responsive Flutter Web admin dashboard for a bookstore, using a warm coffee,
-beige, and cream color palette. The dashboard includes sample sales, inventory,
-and customer summaries, along with a locally editable admin profile.
+A new Flutter project.
 
-## Run locally
+## Getting Started
 
-From the `myapp` directory:
+This project is a starting point for a Flutter application.
 
-```sh
-flutter pub get
-flutter run -d chrome
-```
+A few resources to get you started if this is your first Flutter project:
 
-The dashboard data and profile edits are demo-only and are not connected to a
-backend. Authentication and server-side session revocation must be integrated
-with the bookstore's authentication service before deployment.
+- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
+- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
+- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+
+For help getting started with Flutter development, view the
+[online documentation](https://docs.flutter.dev/), which offers tutorials,
+samples, guidance on mobile development, and a full API reference.
