@@ -289,9 +289,8 @@ class _Header extends StatelessWidget {
             const SizedBox(width: 10),
             const CircleAvatar(
               radius: 18,
-              backgroundImage: NetworkImage(
-                'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=100&q=80',
-              ),
+              backgroundColor: Color(0xFFE7D8CB),
+              child: Icon(Icons.person_outline, size: 19, color: Color(0xFF6D5B51)),
             ),
           ],
         ],
@@ -484,7 +483,37 @@ class _Cover extends StatelessWidget {
         boxShadow: const [
           BoxShadow(color: Color(0x26000000), blurRadius: 18, offset: Offset(0, 10)),
         ],
-        image: DecorationImage(image: NetworkImage(url), fit: BoxFit.cover),
+        gradient: const LinearGradient(
+          colors: [Color(0xFFB36D52), Color(0xFF56372F)],
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+        ),
+      ),
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(4),
+        child: Stack(
+          children: [
+            const Positioned.fill(
+              child: DecoratedBox(decoration: BoxDecoration(color: Color(0x19000000))),
+            ),
+            Center(
+              child: Padding(
+                padding: const EdgeInsets.all(12),
+                child: Text(
+                  'BOOKHAVEN',
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    color: Colors.white.withValues(alpha: 0.9),
+                    fontFamily: 'Georgia',
+                    fontSize: width < 140 ? 13 : 16,
+                    fontWeight: FontWeight.w700,
+                    letterSpacing: 1.2,
+                  ),
+                ),
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -515,7 +544,26 @@ class _BookCard extends StatelessWidget {
               Positioned.fill(
                 child: ClipRRect(
                   borderRadius: BorderRadius.circular(8),
-                  child: Image.network(book.image, fit: BoxFit.cover),
+                  child: Image.network(
+                    book.image,
+                    fit: BoxFit.cover,
+                    errorBuilder: (context, error, stackTrace) => Container(
+                      decoration: const BoxDecoration(
+                        gradient: LinearGradient(
+                          colors: [Color(0xFFC69B7A), Color(0xFF704C40)],
+                          begin: Alignment.topLeft,
+                          end: Alignment.bottomRight,
+                        ),
+                      ),
+                      child: const Center(
+                        child: Icon(
+                          Icons.menu_book_outlined,
+                          size: 54,
+                          color: Colors.white,
+                        ),
+                      ),
+                    ),
+                  ),
                 ),
               ),
               Positioned(
