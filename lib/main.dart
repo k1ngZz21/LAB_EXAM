@@ -223,6 +223,8 @@ class _Header extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final useCompactNavigation = MediaQuery.sizeOf(context).width < 1080;
+
     return Container(
       height: isMobile ? 70 : 82,
       padding: EdgeInsets.symmetric(horizontal: isMobile ? 20 : 64),
@@ -243,16 +245,31 @@ class _Header extends StatelessWidget {
               color: Color(0xFF30231E),
             ),
           ),
-          if (!isMobile) ...[
+          if (!useCompactNavigation) ...[
             const Spacer(),
-            const _NavLink('Discover'),
-            const SizedBox(width: 30),
-            const _NavLink('Categories'),
-            const SizedBox(width: 30),
-            const _NavLink('Best sellers'),
-            const SizedBox(width: 34),
+            const _NavLink('Sales & Orders'),
+            const SizedBox(width: 16),
+            const _NavLink('Book Inventory'),
+            const SizedBox(width: 16),
+            const _NavLink('Customers'),
+            const SizedBox(width: 16),
+            const _NavLink('Reports'),
+            const SizedBox(width: 16),
           ] else
-            const Spacer(),
+            ...[
+              const Spacer(),
+              PopupMenuButton<String>(
+                tooltip: 'Open navigation menu',
+                icon: const Icon(Icons.menu, color: Color(0xFF30231E)),
+                onSelected: (_) {},
+                itemBuilder: (context) => const [
+                  PopupMenuItem(value: 'sales', child: Text('Sales & Orders')),
+                  PopupMenuItem(value: 'inventory', child: Text('Book Inventory')),
+                  PopupMenuItem(value: 'customers', child: Text('Customers')),
+                  PopupMenuItem(value: 'reports', child: Text('Reports')),
+                ],
+              ),
+            ],
           IconButton(
             onPressed: () {},
             icon: const Icon(Icons.search_rounded, color: Color(0xFF30231E)),
@@ -305,12 +322,15 @@ class _NavLink extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Text(
-      label,
-      style: const TextStyle(
-        fontSize: 14,
-        fontWeight: FontWeight.w600,
-        color: Color(0xFF514740),
+    return Semantics(
+      link: true,
+      child: Text(
+        label,
+        style: const TextStyle(
+          fontSize: 14,
+          fontWeight: FontWeight.w600,
+          color: Color(0xFF514740),
+        ),
       ),
     );
   }

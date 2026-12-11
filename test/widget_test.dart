@@ -22,5 +22,27 @@ void main() {
 
     expect(find.text('Bookhaven'), findsWidgets);
     expect(find.text('Popular this week'), findsOneWidget);
+    expect(find.text('Sales & Orders'), findsOneWidget);
+    expect(find.text('Book Inventory'), findsOneWidget);
+    expect(find.text('Customers'), findsOneWidget);
+    expect(find.text('Reports'), findsOneWidget);
+  });
+
+  testWidgets('Bookhaven navigation collapses to a menu on narrow screens', (
+    WidgetTester tester,
+  ) async {
+    tester.view.physicalSize = const Size(800, 900);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    await tester.pumpWidget(const BookhavenApp());
+    await tester.tap(find.byTooltip('Open navigation menu'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Sales & Orders'), findsOneWidget);
+    expect(find.text('Book Inventory'), findsOneWidget);
+    expect(find.text('Customers'), findsOneWidget);
+    expect(find.text('Reports'), findsOneWidget);
   });
 }
