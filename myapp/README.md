@@ -1,17 +1,34 @@
-# myapp
+# BookTrack
 
-A new Flutter project.
+BookTrack is a responsive Flutter library inventory manager for desktop, tablet, and mobile.
 
-## Getting Started
+## Features
 
-This project is a starting point for a Flutter application.
+- Dashboard with live inventory totals, borrowing activity, recent transactions, and low-stock alerts.
+- Book and category management with search, filters, sorting, validation, and delete confirmation.
+- Borrower checkout and return workflows that keep available and borrowed copies in sync.
+- Separate borrow and return transaction history, overdue tracking, and inventory reports.
+- CSV report export by copying a spreadsheet-ready inventory report to the clipboard.
+- Local persistence using shared preferences, so records survive app restarts and web refreshes.
 
-A few resources to get you started if this is your first Flutter project:
+## Run locally
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+```sh
+flutter pub get
+flutter run
+```
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+For a browser build:
+
+```sh
+flutter run -d chrome
+```
+
+Run the widget tests and static analysis with:
+
+```sh
+flutter test
+flutter analyze
+```
+
+The demo data is created the first time the app runs. All subsequent changes are saved locally on the device or browser and are not synchronized to a server.
